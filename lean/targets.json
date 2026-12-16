@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "5aeda32eed8eb6d107f36bf1decfd424864f104c894bd9184625c0c70b0a62d3",
-      "source": {
-        "revision": "5e0481cd3df7454e30935e9dd1e87d8edbcc7c40",
-        "path": "README.md",
-        "sha256": "de339d965762ee9649012917ec096943a39ecd452dcff305a0d638b5dccc7aef",
-        "authors": [
-          "Gil Kalai"
-        ],
-        "locator": "Open Problem Garden, node 778, discussion 1, 120-cell",
-        "prior_credit": "Kalai’s Garden entry uses this classical example. Coxeter describes the regular 120-cell in Regular Polytopes."
-      },
       "reading": {
         "en": {
           "statement": "There exists a regular convex four-polytope with $120$ facets in which every two-face is a pentagon and every facet is a regular dodecahedron.",
@@ -35,7 +23,43 @@
           "title": "正一百二十胞体的五边形面",
           "value": "这个四维例子排除了把三角形或四边形条件的阈值降到四的可能。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Use the vertex set as generators to preserve all symmetries.",
+        "correspondence": {
+          "conclusion": "Each facet is a regular convex three-polytope with twelve pentagonal faces.",
+          "correspondence": "Restricting an ambient symmetry to the invariant facet preserves distances. A regular convex three-polytope with twelve pentagonal facets is a regular dodecahedron. Conversely the vertex set of the regular 120-cell realizes the predicate.",
+          "definitions": "Every face of a finite real convex hull is exposed. Its trace consists of all generators on a supporting hyperplane and spans the face by convex combinations. Traces preserve and reflect inclusion, even with redundant generators. The span of differences gives affine dimension. The zero functional includes the whole polytope. For two flags ending at the same facet the chosen isometry stabilizes it, so the facet is itself flag-transitive.",
+          "hypotheses": "The regularity requirement is part of the existential conclusion.",
+          "reviewer": "site-review-Hdln1ob_G-QzxzUw93JRp7v2bvZirOBLjnnPtx0fKCo",
+          "scope": "This is the regular convex example.",
+          "source_statement": "There exists a regular convex four-polytope with $120$ facets in which every two-face is a pentagon and every facet is a regular dodecahedron."
+        },
+        "dependencies": "Euclidean isometries are bijections preserving squared distances.",
+        "domains": "Full-dimensional hulls in Euclidean four-space.",
+        "evidence": {
+          "audit_sha256": "dc679f9685260cdf3be5dfa493353b1cc2704d70d802539ec3a7da153f6fdddc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ec8aa54d5015e9f62de7d7eff0e32f6135a32ff028510532ff37d8ec4f5b145e"
+        },
+        "nonvacuity": "A complete flag has one proper face in each dimension.",
+        "preparer": "site-publication-5e0481cd3df7454e30935e9dd1e87d8edbcc7c40",
+        "reviewer": "site-review-Hdln1ob_G-QzxzUw93JRp7v2bvZirOBLjnnPtx0fKCo",
+        "source_sha256": "de339d965762ee9649012917ec096943a39ecd452dcff305a0d638b5dccc7aef",
+        "target_digest": "5aeda32eed8eb6d107f36bf1decfd424864f104c894bd9184625c0c70b0a62d3"
+      },
+      "source": {
+        "authors": [
+          "Gil Kalai"
+        ],
+        "locator": "Open Problem Garden, node 778, discussion 1, 120-cell",
+        "path": "README.md",
+        "prior_credit": "Kalai’s Garden entry uses this classical example. Coxeter describes the regular 120-cell in Regular Polytopes.",
+        "revision": "5e0481cd3df7454e30935e9dd1e87d8edbcc7c40",
+        "sha256": "de339d965762ee9649012917ec096943a39ecd452dcff305a0d638b5dccc7aef"
+      },
+      "state": "ready",
+      "target_digest": "5aeda32eed8eb6d107f36bf1decfd424864f104c894bd9184625c0c70b0a62d3"
     }
   }
 }
