@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The construction is four-dimensional. A pentagonal two-face has five vertices and each dodecahedral facet has twelve two-faces.",
+      "clause": "cell",
+      "conclusion": "Flag transitivity by ambient isometries captures regularity of the finite four-dimensional convex hull. Coxeter's regular 120-cell has 120 regular dodecahedral facets and pentagonal two-faces. The Lean condition uses ambient isometries acting transitively on complete proper-face flags and records the correct facet and polygon counts.",
+      "definitions": "Supporting hyperplanes identify the exposed generating subsets of the finite convex hull. Flag transitivity by ambient isometries captures regularity of the finite four-dimensional convex hull.",
+      "dependencies": "Faces of faces remain faces, and supporting subsets represent the nonempty polytope face poset. Coxeter's regular 120-cell has 120 regular dodecahedral facets and pentagonal two-faces. The Lean condition uses ambient isometries acting transitively on complete proper-face flags and records the correct facet and polygon counts.",
+      "hypotheses": "The finite nonempty hull has the announced ambient dimension. Any additional simplicity or exclusion premise is part of the target's scope. Flag transitivity by ambient isometries captures regularity of the finite four-dimensional convex hull.",
+      "nonvacuity": "Finite convex hulls of simplices and regular cubes provide actual members of the admitted class. The construction is four-dimensional. A pentagonal two-face has five vertices and each dodecahedral facet has twelve two-faces.",
+      "quantifiers": "The dimensional and threshold variables range over naturals, with the original order of quantification preserved. Flag transitivity by ambient isometries captures regularity of the finite four-dimensional convex hull.",
+      "scope_and_credit": "The clause is located in the fixed Garden edition. The inventory distinguishes Kalai's initial claims and the later cited results according to their domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The construction is four-dimensional. A pentagonal two-face has five vertices and each dodecahedral facet has twelve two-faces.",
+      "clause": "polygon",
+      "conclusion": "All proper two-faces have five vertices, as required for the pentagonal faces of the example. Coxeter's regular 120-cell has 120 regular dodecahedral facets and pentagonal two-faces. The Lean condition uses ambient isometries acting transitively on complete proper-face flags and records the correct facet and polygon counts.",
+      "definitions": "Supporting hyperplanes identify the exposed generating subsets of the finite convex hull. All proper two-faces have five vertices, as required for the pentagonal faces of the example.",
+      "dependencies": "Faces of faces remain faces, and supporting subsets represent the nonempty polytope face poset. Coxeter's regular 120-cell has 120 regular dodecahedral facets and pentagonal two-faces. The Lean condition uses ambient isometries acting transitively on complete proper-face flags and records the correct facet and polygon counts.",
+      "hypotheses": "The finite nonempty hull has the announced ambient dimension. Any additional simplicity or exclusion premise is part of the target's scope. All proper two-faces have five vertices, as required for the pentagonal faces of the example.",
+      "nonvacuity": "Finite convex hulls of simplices and regular cubes provide actual members of the admitted class. The construction is four-dimensional. A pentagonal two-face has five vertices and each dodecahedral facet has twelve two-faces.",
+      "quantifiers": "The dimensional and threshold variables range over naturals, with the original order of quantification preserved. All proper two-faces have five vertices, as required for the pentagonal faces of the example.",
+      "scope_and_credit": "The clause is located in the fixed Garden edition. The inventory distinguishes Kalai's initial claims and the later cited results according to their domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The construction is four-dimensional. A pentagonal two-face has five vertices and each dodecahedral facet has twelve two-faces.",
+      "clause": "facet",
+      "conclusion": "The regularity condition and the twelve pentagonal faces per facet capture the dodecahedral structure. Coxeter's regular 120-cell has 120 regular dodecahedral facets and pentagonal two-faces. The Lean condition uses ambient isometries acting transitively on complete proper-face flags and records the correct facet and polygon counts.",
+      "definitions": "Supporting hyperplanes identify the exposed generating subsets of the finite convex hull. The regularity condition and the twelve pentagonal faces per facet capture the dodecahedral structure.",
+      "dependencies": "Faces of faces remain faces, and supporting subsets represent the nonempty polytope face poset. Coxeter's regular 120-cell has 120 regular dodecahedral facets and pentagonal two-faces. The Lean condition uses ambient isometries acting transitively on complete proper-face flags and records the correct facet and polygon counts.",
+      "hypotheses": "The finite nonempty hull has the announced ambient dimension. Any additional simplicity or exclusion premise is part of the target's scope. The regularity condition and the twelve pentagonal faces per facet capture the dodecahedral structure.",
+      "nonvacuity": "Finite convex hulls of simplices and regular cubes provide actual members of the admitted class. The construction is four-dimensional. A pentagonal two-face has five vertices and each dodecahedral facet has twelve two-faces.",
+      "quantifiers": "The dimensional and threshold variables range over naturals, with the original order of quantification preserved. The regularity condition and the twelve pentagonal faces per facet capture the dodecahedral structure.",
+      "scope_and_credit": "The clause is located in the fixed Garden edition. The inventory distinguishes Kalai's initial claims and the later cited results according to their domain.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ec8aa54d5015e9f62de7d7eff0e32f6135a32ff028510532ff37d8ec4f5b145e",
+  "repository": "lean4human/L4H-20261216-065606-6C22-RegularHundredTwentyCellWithPentagonalFaces",
+  "reviewer_operation": "site-review-Hdln1ob_G-QzxzUw93JRp7v2bvZirOBLjnnPtx0fKCo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Coxeter's regular 120-cell has 120 regular dodecahedral facets and pentagonal two-faces. The Lean condition uses ambient isometries acting transitively on complete proper-face flags and records the correct facet and polygon counts. The Lean target covers the assigned passage with its dimensional and combinatorial scope accounted for.",
+  "source_digest": "de339d965762ee9649012917ec096943a39ecd452dcff305a0d638b5dccc7aef",
+  "target_id": "proposition"
+}

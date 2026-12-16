@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "120-cell",
+      "id": "cell",
+      "lean_fragment": "regular778 S ∧ f778 S 3 = 120",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every 2-face is a pentagon",
+      "id": "polygon",
+      "lean_fragment": "∀ T ∈ faces778 S 2, f778 T 0 = 5",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every 3-face is a regular dodecahedron",
+      "id": "facet",
+      "lean_fragment": "∀ U ∈ faces778 S 3, f778 U 2 = 12",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-5e0481cd3df7454e30935e9dd1e87d8edbcc7c40",
+  "reading": {
+    "en": {
+      "contribution": "This four-dimensional example rules out a threshold of four for the triangle or quadrilateral alternative.",
+      "credit": "Kalai’s Garden entry uses this classical example. Coxeter describes the regular 120-cell in Regular Polytopes.",
+      "motivation": "Can every polygon of a four-polytope have exactly five vertices?",
+      "statement": "There exists a regular convex four-polytope with $120$ facets in which every two-face is a pentagon and every facet is a regular dodecahedron.",
+      "title": "The regular 120-cell as a pentagonal example"
+    },
+    "zh": {
+      "contribution": "这个四维例子排除了把三角形或四边形条件的阈值降到四的可能。",
+      "credit": "Kalai 的题目页使用了这一经典例子。Coxeter 在《Regular Polytopes》中描述了正一百二十胞体。",
+      "motivation": "四维多胞体的每个二维面都可以恰有五个顶点吗？",
+      "statement": "存在一个有 $120$ 个三维面的正凸四维多胞体，每个二维面都是五边形，每个三维面都是正十二面体。",
+      "title": "正一百二十胞体的五边形面"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-065606-6C22-RegularHundredTwentyCellWithPentagonalFaces",
+  "review_scope": {
+    "boundary_cases": "Use the vertex set as generators to preserve all symmetries.",
+    "correspondence": {
+      "conclusion": "Each facet is a regular convex three-polytope with twelve pentagonal faces.",
+      "correspondence": "Restricting an ambient symmetry to the invariant facet preserves distances. A regular convex three-polytope with twelve pentagonal facets is a regular dodecahedron. Conversely the vertex set of the regular 120-cell realizes the predicate.",
+      "definitions": "Every face of a finite real convex hull is exposed. Its trace consists of all generators on a supporting hyperplane and spans the face by convex combinations. Traces preserve and reflect inclusion, even with redundant generators. The span of differences gives affine dimension. The zero functional includes the whole polytope. For two flags ending at the same facet the chosen isometry stabilizes it, so the facet is itself flag-transitive.",
+      "hypotheses": "The regularity requirement is part of the existential conclusion.",
+      "reviewer": "site-review-Hdln1ob_G-QzxzUw93JRp7v2bvZirOBLjnnPtx0fKCo",
+      "scope": "This is the regular convex example.",
+      "source_statement": "There exists a regular convex four-polytope with $120$ facets in which every two-face is a pentagon and every facet is a regular dodecahedron."
+    },
+    "dependencies": "Euclidean isometries are bijections preserving squared distances.",
+    "domains": "Full-dimensional hulls in Euclidean four-space.",
+    "nonvacuity": "A complete flag has one proper face in each dimension.",
+    "preparer": "site-publication-5e0481cd3df7454e30935e9dd1e87d8edbcc7c40",
+    "reviewer": "site-review-Hdln1ob_G-QzxzUw93JRp7v2bvZirOBLjnnPtx0fKCo",
+    "source_sha256": "de339d965762ee9649012917ec096943a39ecd452dcff305a0d638b5dccc7aef",
+    "target_digest": "5aeda32eed8eb6d107f36bf1decfd424864f104c894bd9184625c0c70b0a62d3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gil Kalai"
+    ],
+    "locator": "Open Problem Garden, node 778, discussion 1, 120-cell",
+    "path": "README.md",
+    "prior_credit": "Kalai’s Garden entry uses this classical example. Coxeter describes the regular 120-cell in Regular Polytopes.",
+    "revision": "5e0481cd3df7454e30935e9dd1e87d8edbcc7c40",
+    "sha256": "de339d965762ee9649012917ec096943a39ecd452dcff305a0d638b5dccc7aef"
+  },
+  "source_digest": "de339d965762ee9649012917ec096943a39ecd452dcff305a0d638b5dccc7aef",
+  "sources": {
+    "README.md": {
+      "sha256": "de339d965762ee9649012917ec096943a39ecd452dcff305a0d638b5dccc7aef"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.Basic.Real.Basic\nimport Mathlib.Data.Finset.Powerset\nimport Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs\nimport Mathlib.LinearAlgebra.Dimension.Finrank\n\nabbrev Pt778 (d : ℕ) := Fin d → ℝ\n\nnoncomputable def dim778 {d : ℕ} (S : Finset (Pt778 d)) : ℕ :=\n  Module.finrank ℝ (vectorSpan ℝ (S : Set (Pt778 d)))\n\ndef supporting778 {d : ℕ} (S T : Finset (Pt778 d)) : Prop :=\n  T.Nonempty ∧ ∃ L : Pt778 d →ₗ[ℝ] ℝ, ∃ a : ℝ,\n    (∀ x ∈ S, L x ≤ a) ∧ ∀ x ∈ S, (x ∈ T ↔ L x = a)\n\nnoncomputable def faces778 {d : ℕ} (S : Finset (Pt778 d)) (k : ℕ) :\n    Finset (Finset (Pt778 d)) := by\n  classical\n  exact S.powerset.filter fun T => supporting778 S T ∧ dim778 T = k\n\nnoncomputable def f778 {d : ℕ} (S : Finset (Pt778 d)) (k : ℕ) : ℕ :=\n  (faces778 S k).card\n\ndef flag778 (S : Finset (Pt778 4)) (F : Fin 4 → Finset (Pt778 4)) : Prop :=\n  (∀ i, F i ∈ faces778 S i.val) ∧ ∀ i j, i ≤ j → F i ⊆ F j\n\ndef regular778 (S : Finset (Pt778 4)) : Prop :=\n  ∀ F G, flag778 S F → flag778 S G →\n    ∃ e : Pt778 4 ≃ Pt778 4, (∀ x, x ∈ S ↔ e x ∈ S) ∧\n      (∀ x y, (∑ i, (e x i - e y i)^2) = ∑ i, (x i - y i)^2) ∧\n      ∀ i x, x ∈ F i ↔ e x ∈ G i\n\ndef wishpool_target_prop : Prop :=\n  ∃ S : Finset (Pt778 4), dim778 S = 4 ∧ regular778 S ∧ f778 S 3 = 120 ∧\n    (∀ T ∈ faces778 S 2, f778 T 0 = 5) ∧\n    (∀ U ∈ faces778 S 3, f778 U 2 = 12)",
+    "state": "preparing",
+    "target_digest": "5aeda32eed8eb6d107f36bf1decfd424864f104c894bd9184625c0c70b0a62d3"
+  },
+  "target_id": "proposition"
+}
